@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "1098587950535",
+    "firebase_url": "https://busflow-d1408-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "busflow-d1408",
+    "storage_bucket": "busflow-d1408.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1098587950535:android:e1271d1ae5e976b564dde2",
+        "android_client_info": {
+          "package_name": "com.example.bus_flow_dev"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAUUYV6pmxIARduF4rnoXS-IpVu6hO0Kgk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,68 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    id "dev.flutter.flutter-gradle-plugin"
+    id 'com.google.gms.google-services' // Ensure Firebase services plugin is added
+}
+
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withReader('UTF-8') { reader ->
+        localProperties.load(reader)
+    }
+}
+
+def flutterVersionCode = localProperties.getProperty('flutter.versionCode')
+if (flutterVersionCode == null) {
+    flutterVersionCode = '1'
+}
+
+def flutterVersionName = localProperties.getProperty('flutter.versionName')
+if (flutterVersionName == null) {
+    flutterVersionName = '1.0'
+}
+
+android {
+    namespace "com.example.bus_flow_dev" // Your app namespace
+    compileSdkVersion 34
+    ndkVersion flutter.ndkVersion // NDK version for Flutter compatibility
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    kotlinOptions {
+        jvmTarget = '1.8' // Set Kotlin JVM target to 1.8
+    }
+
+    sourceSets {
+        main.java.srcDirs += 'src/main/kotlin' // Add Kotlin source directory
+    }
+
+    defaultConfig {
+        applicationId "com.example.bus_flow_dev" // Your app ID
+        minSdkVersion 21 // Minimum SDK supported
+        targetSdkVersion 34 // Target SDK Version
+        versionCode flutterVersionCode.toInteger() // Set version code
+        versionName flutterVersionName // Set version name
+        multiDexEnabled true // Enable MultiDex support
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.debug // Using debug signing config for release
+        }
+    }
+}
+
+flutter {
+    source '../..' // Specify Flutter source path
+}
+
+dependencies {
+    implementation platform('com.google.firebase:firebase-bom:32.8.1') // Firebase BOM
+    implementation 'com.google.firebase:firebase-analytics' // Firebase Analytics dependency
+    implementation 'com.android.support:multidex:1.0.3' // Ensure correct version for multidex
+}
